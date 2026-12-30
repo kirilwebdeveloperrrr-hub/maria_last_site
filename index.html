@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мій табір у Карпатах ❄️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Trebuchet MS',sans-serif;
+ background:#edf5f6;
+ color:#405c68;
+}
+header{
+ background:#d7eaf0;
+ text-align:center;
+ padding:30px 15px;
+}
+header h1{font-size:35px;margin:5px}
+header p{color:#698795}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;padding:15px;background:#fff;
+ position:sticky;top:0;z-index:5;
+}
+nav a{
+ text-decoration:none;color:#587887;
+ padding:9px 14px;border-radius:20px;
+ background:#eaf3f5;font-size:13px;
+}
+.hero{
+ min-height:300px;
+ background:linear-gradient(#163b4b55,#163b4b55),
+ url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1400') center/cover;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;color:white;padding:30px;
+}
+.hero h2{font-size:40px}
+section{padding:45px 7%;max-width:1100px;margin:auto}
+h2{text-align:center;color:#527888}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:white;border-radius:20px;overflow:hidden;
+ box-shadow:0 5px 18px #56778315;padding-bottom:15px;
+}
+.card img{width:100%;height:160px;object-fit:cover}
+.card h3,.card p{margin:13px}
+.tag{
+ display:inline-block;background:#e1eff2;
+ padding:6px 12px;border-radius:20px;margin:10px 13px;
+ font-size:12px;
+}
+button{
+ border:0;background:#83aeba;color:white;
+ padding:11px 18px;border-radius:20px;
+ cursor:pointer;font-weight:bold;
+}
+button:hover{background:#648d9c}
+.day{
+ background:white;border-radius:20px;padding:22px;
+ margin:15px 0;box-shadow:0 4px 15px #00000008;
+}
+.day h3{color:#62899a}
+.idea{border-left:4px solid #a6cbd5}
+textarea,input{
+ width:100%;padding:13px;border:1px solid #d6e6e9;
+ border-radius:12px;margin:8px 0;font-family:inherit;
+}
+textarea{min-height:100px}
+.photo{
+ width:100%;max-width:220px;border-radius:15px;margin:10px;
+}
+footer{
+ text-align:center;background:#d7eaf0;padding:30px;
+}
+#saved{margin-top:15px}
+@media(max-width:500px){
+ header h1{font-size:26px}
+ .hero h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>❄️ Мій табір у Карпатах ❄️</h1>
+<p>Мій маленький зимовий щоденник ♡</p>
+</header>
+
+<nav>
+<a href="#home">Головна</a>
+<a href="#diary">Щоденник</a>
+<a href="#ideas">Пригоди</a>
+<a href="#photos">Фотографії</a>
+<a href="#memories">Враження</a>
+</nav>
+
+<div class="hero" id="home">
+<div>
+<h2>Winter in Carpathians ♡</h2>
+<p>Сніг, друзі, сміх та незабутні моменти!</p>
+</div>
+</div>
+
+<section>
+<h2>♡ Ласкаво прошу до мого табору!</h2>
+<p style="text-align:center;line-height:1.8">
+Це мій особистий щоденник відпочинку в Карпатах.
+Тут я зберігатиму найкращі моменти, фотографії,
+пригоди та враження від кожного дня!
+</p>
+<div class="cards">
+<div class="card" style="padding:20px;text-align:center">
+<h1>❄️</h1><h3>Зимова атмосфера</h3>
+<p>Навколо гори, сніг і краса природи.</p>
+</div>
+<div class="card" style="padding:20px;text-align:center">
+<h1>💗</h1><h3>Нові спогади</h3>
+<p>Кожен день — нова історія.</p>
+</div>
+<div class="card" style="padding:20px;text-align:center">
+<h1>☃️</h1><h3>Веселі пригоди</h3>
+<p>Ігри, прогулянки та розваги.</p>
+</div>
+</div>
+</section>
+
+<section id="diary">
+<h2>📖 Мій щоденник</h2>
+
+<div class="day">
+<span class="tag">ДЕНЬ 1</span>
+<h3>☃️ Перший день у Карпатах!</h3>
+<p>
+Сьогодні ми грали в сніжки! Було дуже весело,
+багато сміху, снігу та крутих моментів.
+Перший день подарував чудовий зимовий настрій!
+</p>
+<p>❄️ Настрій дня: супер!</p>
+</div>
+
+<div id="extraDays"></div>
+
+<h3>✍️ Додати новий день</h3>
+<input id="dayTitle" placeholder="Наприклад: День 2 — нові пригоди">
+<textarea id="dayText" placeholder="Що сьогодні відбувалося?"></textarea>
+<button onclick="addDay()">Зберегти день ♡</button>
+</section>
+
+<section id="ideas">
+<h2>✨ Ідеї для наступних пригод</h2>
+<p style="text-align:center">Це ідеї, які можна здійснити під час відпочинку!</p>
+<div class="cards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=600">
+<span class="tag">ІДЕЯ №1</span>
+<h3>☃️ Сніговик</h3>
+<p>Зліпити величезного сніговика та зробити з ним фотосесію.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600">
+<span class="tag">ІДЕЯ №2</span>
+<h3>🌲 Прогулянка</h3>
+<p>Погуляти зимовим лісом та помилуватися природою.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600">
+<span class="tag">ІДЕЯ №3</span>
+<h3>🏔️ Гірська пригода</h3>
+<p>Відвідати красиві місця та зробити фотографії.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600">
+<span class="tag">ІДЕЯ №4</span>
+<h3>🍿 Кіно-вечір</h3>
+<p>Подивитися улюблений фільм із друзями та смаколиками.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600">
+<span class="tag">ІДЕЯ №5</span>
+<h3>💃 Дискотека</h3>
+<p>Танці, музика та море позитивних емоцій.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600">
+<span class="tag">ІДЕЯ №6</span>
+<h3>🎀 Вечір із друзями</h3>
+<p>Ігри, розмови, жарти та спільні фотографії.</p>
+</div>
+</div>
+</section>
+
+<section id="photos">
+<h2>📸 Моя фотогалерея</h2>
+<p style="text-align:center">Завантажуй власні фотографії з табору!</p>
+<input type="file" id="photoInput" accept="image/*" multiple>
+<div id="photoGallery" class="cards"></div>
+</section>
+
+<section id="memories">
+<h2>💌 Мої враження</h2>
+<div class="day">
+<h3>Як тобі відпочинок?</h3>
+<textarea id="feelings" placeholder="Напиши тут свої враження..."></textarea>
+<button onclick="saveFeelings()">Зберегти враження ♡</button>
+<p id="saved"></p>
+</div>
+</section>
+
+<footer>
+<h2>♡ Карпати назавжди в серці ♡</h2>
+<p>My winter camp • 2026/2027</p>
+<p>Створено з любов'ю ❄️</p>
+</footer>
+
+<script>
+function get(key, fallback){
+ try{return JSON.parse(localStorage.getItem(key)) ?? fallback}
+ catch{return fallback}
+}
+
+function addDay(){
+ let title=document.getElementById('dayTitle').value.trim();
+ let desc=document.getElementById('dayText').value.trim();
+ if(!title || !desc){
+ alert('Заповни назву дня та опис!');
+ return;
+ }
+ let days=get('campDays',[]);
+ days.push({title,desc});
+ localStorage.setItem('campDays',JSON.stringify(days));
+ document.getElementById('dayTitle').value='';
+ document.getElementById('dayText').value='';
+ showDays();
+}
+
+function showDays(){
+ let days=get('campDays',[]);
+ document.getElementById('extraDays').innerHTML='';
+ days.forEach((d,i)=>{
+ let div=document.createElement('div');
+ div.className='day';
+ let h=document.createElement('h3');
+ h.textContent='❄️ '+d.title;
+ let p=document.createElement('p');
+ p.textContent=d.desc;
+ div.append(h,p);
+ document.getElementById('extraDays').appendChild(div);
+ });
+}
+
+function saveFeelings(){
+ let value=document.getElementById('feelings').value;
+ localStorage.setItem('campFeelings',value);
+ document.getElementById('saved').textContent='♡ Збережено!';
+}
+
+document.getElementById('photoInput').addEventListener('change',function(){
+ let files=Array.from(this.files);
+ let gallery=document.getElementById('photoGallery');
+ files.forEach(file=>{
+ if(!file.type.startsWith('image/'))return;
+ let reader=new FileReader();
+ reader.onload=function(){
+ let img=document.createElement('img');
+ img.src=reader.result;
+ img.className='photo';
+ gallery.appendChild(img);
+ };
+ reader.readAsDataURL(file);
+ });
+});
+
+window.onload=function(){
+ showDays();
+ document.getElementById('feelings').value=
+ localStorage.getItem('campFeelings')||'';
+};
+</script>
+
+</body>
+</html>
